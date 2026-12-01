@@ -446,8 +446,26 @@ p { margin: 0; }
 .prodotto:nth-of-type(even) .prodotto__testo, .prodotto:nth-of-type(even) .prodotto__dati { grid-column: 1; }
 .prodotto__foto img { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform 1.2s var(--ease); }
 .prodotto:hover .prodotto__foto img:not(.sigillo) { transform: scale(1.04); }
-.prodotto__foto:has(img[src*="/still/"]) { aspect-ratio: 3 / 2; background: #cfc4b6; }
-.prodotto__foto img[src*="/still/"] { height: 100%; object-fit: cover; mix-blend-mode: normal; }
+.prodotto__foto:not(.prodotto__foto--varianti):has(img[src*="/still/"]) { aspect-ratio: 3 / 2; background: #cfc4b6; }
+.prodotto__foto:not(.prodotto__foto--varianti) img[src*="/still/"] { height: 100%; object-fit: cover; mix-blend-mode: normal; }
+.prodotto__foto.prodotto__foto--varianti { display: block; aspect-ratio: auto; background: none; overflow: visible; }
+.varianti__scena { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; background: #cfc4b6; overflow: hidden; }
+.varianti__scena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; opacity: 0; transition: opacity .5s var(--ease); }
+.varianti__scena img.attiva { opacity: 1; }
+.prodotto:hover .prodotto__foto--varianti img:not(.sigillo) { transform: none; }
+.varianti__miniature { display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.varianti__miniature button { all: unset; cursor: pointer; display: block; }
+.varianti__miniature button img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: normal; opacity: .55; transition: opacity .3s; }
+.varianti__miniature button:hover img, .varianti__miniature button[aria-pressed="true"] img { opacity: 1; }
+.varianti__miniature span { display: block; margin-top: 8px; padding-bottom: 6px; border-bottom: 2px solid transparent; font: 700 10px/1.3 var(--titoli); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); overflow-wrap: anywhere; }
+.varianti__miniature button[aria-pressed="true"] span { color: var(--ar-arancio); border-color: var(--ar-arancio); }
+.varianti__miniature button:focus-visible { outline: 2px solid var(--ar-arancio); outline-offset: 3px; }
+.prodotto__dati li[data-variante] { transition: color .3s; }
+.prodotto__dati li.attiva { color: var(--ar-arancio); }
+@media (max-width: 760px) {
+  .varianti__miniature { padding: 0 var(--g); gap: 6px; align-items: start; }
+  .varianti__miniature span { font-size: 9px; letter-spacing: .04em; overflow-wrap: anywhere; hyphens: auto; }
+}
 .prodotto__foto .sigillo { width: 30%; height: auto; opacity: .35; mix-blend-mode: normal; object-fit: contain; }
 .prodotto h4 { font: 700 clamp(26px, 2.8vw, 40px)/1.08 var(--titoli); letter-spacing: .08em; text-transform: uppercase; color: var(--ar-arancio); margin: 0; }
 .prodotto h4 sup { font-size: .4em; font-weight: 300; margin-left: 2px; vertical-align: top; }
@@ -634,9 +652,9 @@ p { margin: 0; }
             <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Forma classica – 450 gr</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/still/stuzzicante.jpg" alt="Stuzzicante" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/stuzzicante-classico.jpg" alt="Stuzzicante classico, coperchio e vasetto da 200 gr" loading="lazy" class="attiva" data-variante="classico"><img src="img/still/stuzzicante-piccante.jpg" alt="Stuzzicante piccante, coperchio e vasetto da 200 gr" loading="lazy" data-variante="piccante"><img src="img/still/stuzzicante-peperoncino.jpg" alt="Stuzzicante peperoncino, coperchio e vasetto da 200 gr" loading="lazy" data-variante="peperoncino"><img src="img/still/stuzzicante-caprino.jpg" alt="Stuzzicante caprino, coperchio e vasetto da 200 gr" loading="lazy" data-variante="caprino"><img src="img/still/stuzzicante-tartufo-nero.jpg" alt="Stuzzicante tartufo nero, coperchio e vasetto da 200 gr" loading="lazy" data-variante="tartufo-nero"></div><div class="varianti__miniature" aria-label="Varianti di Stuzzicante"><button type="button" aria-pressed="true" data-variante="classico"><img src="img/still/stuzzicante-classico.jpg" alt="" loading="lazy"><span>Classico</span></button><button type="button" aria-pressed="false" data-variante="piccante"><img src="img/still/stuzzicante-piccante.jpg" alt="" loading="lazy"><span>Piccante</span></button><button type="button" aria-pressed="false" data-variante="peperoncino"><img src="img/still/stuzzicante-peperoncino.jpg" alt="" loading="lazy"><span>Peperoncino</span></button><button type="button" aria-pressed="false" data-variante="caprino"><img src="img/still/stuzzicante-caprino.jpg" alt="" loading="lazy"><span>Caprino</span></button><button type="button" aria-pressed="false" data-variante="tartufo-nero"><img src="img/still/stuzzicante-tartufo-nero.jpg" alt="" loading="lazy"><span>Tartufo nero</span></button></div></div>
             <div class="prodotto__testo"><h4>Stuzzicante<sup>®</sup></h4><span class="prodotto__sotto">Crema di formaggi</span><p>Crema di formaggi, disponibile in tante varianti, anche personalizzate, per le moderne esigenze della ristorazione. Pratico e gusto stuzzicante.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Classico – 200 gr</span></li><li><span>Piccante – 200 gr</span></li><li><span>Peperoncino – 200 gr</span></li><li><span>Caprino – 200 gr</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li data-variante="classico" class="attiva"><span>Classico – 200 gr</span></li><li data-variante="piccante"><span>Piccante – 200 gr</span></li><li data-variante="peperoncino"><span>Peperoncino – 200 gr</span></li><li data-variante="caprino"><span>Caprino – 200 gr</span></li><li data-variante="tartufo-nero"><span>Tartufo nero – 200 gr</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
             <div class="prodotto__foto"><img src="img/p-mix-grattugiato.jpg" alt="Mix grattugiato" loading="lazy"></div>
@@ -758,6 +776,20 @@ p { margin: 0; }
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
+</script>
+<script>
+/* Schede con più varianti (Stuzzicante): una foto per ogni formato. */
+document.querySelectorAll('.prodotto__foto--varianti').forEach(function (box) {
+  var scheda = box.closest('.prodotto');
+  var bottoni = box.querySelectorAll('.varianti__miniature button');
+  bottoni.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.dataset.variante;
+      bottoni.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      scheda.querySelectorAll('[data-variante]:not(button)').forEach(function (el) { el.classList.toggle('attiva', el.dataset.variante === v); });
+    });
+  });
+});
 </script>
 </body>
 </html>
